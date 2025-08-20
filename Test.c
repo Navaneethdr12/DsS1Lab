@@ -1,7 +1,7 @@
 #include<stdio.h>
 #include<stdlib.h>
 
-int Max(int num1, int num2, int num3){
+void Max(int num1, int num2, int num3){
     if(num1>num2){
         if(num1>num3){
             printf("The maximum number is %d\n", num1);
@@ -26,5 +26,5 @@ int main(){
     printf("Enter three numbers: ");
     scanf("%d %d %d", &a, &b, &c);
     Max(a, b, c);
-    return 0;
+    
 }
