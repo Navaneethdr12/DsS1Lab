@@ -30,7 +30,7 @@ void display(){
         printf("Stack is empty\n");
     }
     else{
-        for(int i=0;i<=top;i++){
+        for(int i=top;i>=0;i--){
             printf("%d \n",arr[i]);
         }
     }
