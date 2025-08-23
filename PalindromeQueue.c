@@ -8,51 +8,51 @@ void insert(){
     printf("Enter the number: ");
     scanf("%d",&num);
     if(rear>=max-1){
-    printf("Queue full\n");}
-    else{
+    printf("Queue full");}
+else{
        
-        if(rear==-1 && front==-1){
-         front=front+1;
-         i=num;
+        // if(rear==-1 && front==-1){
+        //  front=front+1;}
+        i=num;
         while(i!=0){
             queue[++rear]=i%10;
             i=i/10; 
-            }
-         }
-         else{
-            i=num;
-            while(i!=0){
-            queue[++rear]=i%10;
-            i=i/10; }
-            }
-        }
+            }   
+         
+        }   
 }
 void display(){
-if(rear==-1&&front==-1){
-    printf("Queue is empty\n");}
+if(front==rear){
+    printf("Queue is empty");}
 else{
-    for(int i=front;i<=rear;i++)
+    printf("Elements in queue are: ");
+    for(int i=front+1;i<=rear;i++)
     printf("%d",queue[i]);
 
     }
     printf("\n");
 }
-void delete(){
-    if(rear==-1&&front==-1){
-        printf("Queue is empty\n");
-    }
-    else{
-      printf("Element removed is : %d\n",queue[front]);
-      front+=1;
-
-    }
+void clear(){
+    // if(front==rear){
+    //     printf("Queue is empty");
+    // }
+    // else{
+    //   printf("Element removed is : %d\n",queue[++front]);
+    //     }
+    front=-1;
+    rear=-1;
+    printf("Queue cleared!");
 
 }
 
 void check(){
-    while(front<=rear){
-            numrev=numrev*10+queue[front];
-            front++;
+    if(front==rear)
+        printf("Empty");
+    else{
+    int temp=front;
+    while(temp<rear){
+            numrev=numrev*10+queue[++temp];
+        
         }
         if (numrev==num)
         {
@@ -61,15 +61,17 @@ void check(){
         else{
             printf("Not Palindrome\n");
         }
+    }
+    numrev=0;
 }
 
 int main()
 {    
     int ch;
     while(end){
-        printf("What ? \n");
+        printf("\nEnter operation to perform: \n");
         printf("1.Insert\n");      
-        printf("2.Delete\n");
+        printf("2.Clear\n");
         printf("3.Display\n");
         printf("4.Check\n");
         printf("5.Exit\n");      
@@ -81,7 +83,7 @@ int main()
             break;
             
             case 2:
-            delete();
+            clear();
             break;
 
             case 3:
