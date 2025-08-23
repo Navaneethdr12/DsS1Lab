@@ -1,30 +1,32 @@
 #include<stdio.h>
 #include<stdlib.h>
-
-void Max(int num1, int num2, int num3){
-    if(num1>num2){
-        if(num1>num3){
-            printf("The maximum number is %d\n", num1);
-        }
-        else{
-            printf("The maximum number is %d\n", num3);
-        }
+void main(){
+    int size;
+    printf("Enter size : ");
+    scanf("%d",&size);
+    printf("Enter Number: ");
+    char string[10];
+    for(int i=0;i<size;i++){
+        scanf(" %c",&string[i]);
     }
-    else{
-        if(num2>num3){
-            printf("The maximum number is %d\n", num2);
+    int k=size-1,j=0;
+    char rev[10];
+    while(k>=0){
+        while(j<size){
+            rev[j]=string[k];
+            k--;
+            j++;
         }
-        else{
-            printf("The maximum number is %d\n", num3);
-        }
-    }
-
-
 }
-int main(){
-    int a, b, c;
-    printf("Enter three numbers: ");
-    scanf("%d %d %d", &a, &b, &c);
-    Max(a, b, c);
-    
+
+    int og=atoi(string);
+    int new=atoi(rev);
+
+    if(og==new){
+        printf("Palindrome\n");}
+    else{
+        printf("Not Palindrome\n");
+    }
+
+
 }
