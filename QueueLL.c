@@ -32,23 +32,17 @@ void insert(int num){
 
 void delete()
 {
-    struct node *current;
-   
+    struct node *newnode;
    
     if(head==NULL)
     {
-        printf("list empty");
+        printf("QUEUE EMPTY");
     }
-    else{
+    else
+    {
         temp=head;
-        while(temp->next!=NULL)
-        {
-            current=temp;
-            temp=temp->next;
-        }
-        current->next=NULL;
+        head=head->next;
         free(temp);
-        
     }
 
 }
